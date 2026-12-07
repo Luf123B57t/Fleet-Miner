@@ -1,0 +1,29 @@
+{
+  "schema_version": "2.0.0",
+  "dataset_id": "kitti-depth-evaluation",
+  "profile_id": "kitti_depth",
+  "source_type": "kitti_depth",
+  "root_uri": "fixtures/kitti-depth",
+  "frames": [
+    {
+      "dataset_id": "kitti-depth-evaluation",
+      "frame_id": "0d5c4c18-81a1-5292-a2c2-77493cc96a08",
+      "native_id": "sequence-001/000001.png",
+      "image_uri": "images/sequence-001/000001.png",
+      "scene": null,
+      "timestamp": null,
+      "camera_channel": "CAM_FRONT",
+      "task_capabilities": ["depth"],
+      "ground_truth_refs": {
+        "depth": [
+          {
+            "uri": "ground_truth/sequence-001/000001.png",
+            "artifact_type": "depth_ground_truth",
+            "format": "png"
+          }
+        ]
+      },
+      "metadata": {}
+    }
+  ]
+}

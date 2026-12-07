@@ -1,0 +1,24 @@
+profile_version: "1.0"
+profile_id: "waymo_open_front"
+display_name: "Waymo Open Dataset - FRONT Camera"
+built_in: true
+developer_mode: false
+source_type: "waymo_open"
+dataset_id: "waymo-open"
+root_uri: "${WAYMO_ROOT}"
+camera_channels:
+  - "CAM_FRONT"
+source_options:
+  split: "training"
+  native_format: "tfrecord"
+  native_camera_channel: "FRONT"
+  context_id_source: "context.name"
+  timestamp_source: "frame.timestamp_micros"
+  materialize_images: true
+  cache_dir: ".cache/fleet_miner/waymo_front"
+capabilities:
+  scene_id: true
+  timestamp: true
+  camera_channel: true
+  temporal_links: true
+task_capabilities: null

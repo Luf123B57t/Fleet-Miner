@@ -1,0 +1,22 @@
+profile_version: "1.0"
+profile_id: "bdd100k"
+display_name: "BDD100K"
+built_in: true
+developer_mode: false
+source_type: "bdd100k"
+dataset_id: "bdd100k"
+root_uri: "${BDD100K_ROOT}"
+camera_channels:
+  - "CAM_FRONT"
+source_options:
+  mode: "images"
+  split: "train"
+  images_dir: "images/100k/train"
+  labels_optional: true
+  native_camera_channel: "front"
+capabilities:
+  scene_id: false
+  timestamp: false
+  camera_channel: true
+  temporal_links: false
+task_capabilities: null

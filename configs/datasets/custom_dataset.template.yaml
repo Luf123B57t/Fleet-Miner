@@ -1,0 +1,35 @@
+# Developer-mode template for CSV, JSON, or JSONL manifests.
+profile_version: "1.0"
+profile_id: "custom_dataset"
+display_name: "My Custom Dataset"
+built_in: false
+developer_mode: true
+source_type: "custom_manifest"
+dataset_id: "replace-with-dataset-id"
+root_uri: "${CUSTOM_DATASET_ROOT}"
+camera_channels: []
+source_options:
+  input_format: "csv"
+  manifest_uri: "manifest.csv"
+  mapping:
+    # REQUIRED USER MAPPING
+    image_uri: "image_path"
+    # OPTIONAL. If native_id is null, Fleet Miner derives it from image_uri.
+    native_id: null
+    scene: null
+    sample_id: null
+    timestamp: null
+    camera_channel: null
+    # Optional JSON columns shaped as canonical task_capabilities / ground_truth_refs.
+    task_capabilities: null
+    ground_truth_refs: null
+  # Allowed future values: us, ms, s, iso8601.
+  timestamp_unit: "us"
+  # OPTIONAL metadata column names.
+  metadata_columns: []
+task_capabilities: null
+capabilities:
+  scene_id: false
+  timestamp: false
+  camera_channel: false
+  temporal_links: false

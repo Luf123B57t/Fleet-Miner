@@ -1,0 +1,35 @@
+{
+  "schema_version": "2.0.0",
+  "dataset_id": "generic-dataset",
+  "profile_id": "generic_profile",
+  "source_type": "folder",
+  "root_uri": "fixtures/generic",
+  "frames": [
+    {
+      "dataset_id": "generic-dataset",
+      "frame_id": "e52c173b-c5f1-5451-8dc4-0171a5899d37",
+      "native_id": "generic-native-001",
+      "image_uri": "images/frame-001.jpg",
+      "scene": "generic-scene-001",
+      "sample_id": "generic-sample-001",
+      "timestamp": 1000000,
+      "camera_channel": "CAM_FRONT",
+      "prev_frame_id": null,
+      "next_frame_id": "e8344094-2c16-52c1-af52-66842fbe9533",
+      "metadata": {}
+    },
+    {
+      "dataset_id": "generic-dataset",
+      "frame_id": "e8344094-2c16-52c1-af52-66842fbe9533",
+      "native_id": "generic-native-002",
+      "image_uri": "images/frame-002.jpg",
+      "scene": "generic-scene-001",
+      "sample_id": "generic-sample-002",
+      "timestamp": 1100000,
+      "camera_channel": "CAM_FRONT",
+      "prev_frame_id": "e52c173b-c5f1-5451-8dc4-0171a5899d37",
+      "next_frame_id": null,
+      "metadata": {}
+    }
+  ]
+}

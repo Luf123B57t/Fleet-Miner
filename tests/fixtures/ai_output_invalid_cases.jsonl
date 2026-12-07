@@ -1,0 +1,11 @@
+{"case_id":"missing_dataset_id","expected_error":"dataset_id","mutations":[{"action":"delete","path":"frame.dataset_id"}]}
+{"case_id":"confidence_above_one","expected_error":"confidence","mutations":[{"action":"set","path":"predictions.0.confidence","value":1.01}]}
+{"case_id":"confidence_below_zero","expected_error":"confidence","mutations":[{"action":"set","path":"predictions.0.confidence","value":-0.01}]}
+{"case_id":"normalized_score_above_one","expected_error":"normalized","mutations":[{"action":"set","path":"scores.novelty.normalized","value":1.01}]}
+{"case_id":"bbox_has_wrong_length","expected_error":"bbox","mutations":[{"action":"set","path":"predictions.0.bbox","value":[10,20,30]}]}
+{"case_id":"selected_without_reason_codes","expected_error":"reason code","mutations":[{"action":"set","path":"selection.reason_codes","value":[]}]}
+{"case_id":"invalid_reason_code","expected_error":"reason_codes","mutations":[{"action":"set","path":"selection.reason_codes","value":["NOT_A_REASON"]}]}
+{"case_id":"negative_retry_count","expected_error":"retry_count","mutations":[{"action":"set","path":"processing.retry_count","value":-1}]}
+{"case_id":"task_mismatch","expected_error":"task_type","mutations":[{"action":"set","path":"uncertainty_result.task_type","value":"depth"}]}
+{"case_id":"invalid_uncertainty_status","expected_error":"status","mutations":[{"action":"set","path":"uncertainty_result.status","value":"invalid"}]}
+{"case_id":"uncertainty_normalized_above_one","expected_error":"frame_score_normalized","mutations":[{"action":"set","path":"uncertainty_result.frame_score_normalized","value":1.01}]}

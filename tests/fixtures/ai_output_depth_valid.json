@@ -1,0 +1,7 @@
+{
+  "provenance": {"schema_version": "2.0.0", "run_id": "run_depth_001", "config_version": "v2", "model_name": "Depth Anything V2", "model_id": "depth-anything-v2", "model_family": "Depth Anything", "model_version": "2.0", "checkpoint_ref": "file:///models/depth-anything-v2.pth", "config_hash": "depth-config-001", "encoder_name": "CLIP ViT-B/32", "encoder_version": "1.0", "processed_at": "2026-08-06T12:00:00Z"},
+  "frame": {"dataset_id": "dataset_nuscenes_mini", "frame_id": "frame_depth", "native_id": "native-frame-depth", "image_uri": "s3://bucket/frame-depth.jpg", "scene": null, "timestamp": null, "sample_id": null, "camera_channel": null, "prev_frame_id": null, "next_frame_id": null, "task_capabilities": ["depth"], "ground_truth_refs": null, "metadata": {}, "provenance": {}},
+  "perception_output": {"task_type": "depth", "depth_map_ref": {"uri": "file:///artifacts/frame-depth.depth.npz", "artifact_type": "depth_map", "format": "npz", "shape": [720, 1280], "dtype": "float32"}, "depth_type": "relative", "valid_mask_ref": {"uri": "file:///artifacts/frame-depth.valid.png", "artifact_type": "valid_mask", "format": "png"}, "height": 720, "width": 1280},
+  "uncertainty_result": {"task_type": "depth", "method": "native_depth_uncertainty", "status": "uncalibrated", "frame_score_raw": null, "frame_score_normalized": null, "components": {"source": "not_exposed"}},
+  "processing": {"status": "SUCCESS", "retryable": false, "retry_count": 0}
+}

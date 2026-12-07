@@ -1,0 +1,22 @@
+# Evaluation-only KITTI depth profile. Dataset files remain outside Git.
+profile_version: "1.0"
+profile_id: "kitti_depth"
+display_name: "KITTI Depth Evaluation"
+built_in: false
+developer_mode: false
+source_type: "kitti_depth"
+dataset_id: "kitti-depth-evaluation"
+root_uri: "${KITTI_DEPTH_ROOT}"
+camera_channels:
+  - "CAM_FRONT"
+source_options:
+  images_dir: "images"
+  ground_truth_dir: "ground_truth"
+  ground_truth_extension: ".png"
+capabilities:
+  scene_id: false
+  timestamp: false
+  camera_channel: true
+  temporal_links: false
+task_capabilities:
+  - "depth"

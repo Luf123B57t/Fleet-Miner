@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fleet Miner Canonical Dataset Manifest v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "dataset_id", "profile_id", "source_type", "root_uri", "frames"],
+  "properties": {
+    "schema_version": {"const": "2.0.0"},
+    "dataset_id": {"type": "string", "minLength": 1},
+    "profile_id": {"type": "string", "minLength": 1},
+    "source_type": {"enum": ["nuscenes", "bdd100k", "waymo_open", "folder", "custom_manifest", "canonical_manifest", "kitti_depth"]},
+    "root_uri": {"type": "string", "minLength": 1},
+    "metadata": {"type": "object"},
+    "frames": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/frame"}}
+  },
+  "$defs": {
+    "nullable_non_empty_string": {"type": ["string", "null"], "minLength": 1},
+    "scalar_metadata": {"type": ["string", "integer", "number", "boolean", "null"]},
+    "artifact_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uri", "artifact_type"],
+      "properties": {
+        "uri": {"type": "string", "minLength": 1},
+        "artifact_type": {"type": "string", "minLength": 1},
+        "format": {"type": ["string", "null"], "minLength": 1},
+        "shape": {"type": ["array", "null"], "items": {"type": "integer"}},
+        "dtype": {"type": ["string", "null"], "minLength": 1},
+        "checksum": {"type": ["string", "null"], "minLength": 1},
+        "metadata": {"type": "object", "additionalProperties": {"$ref": "#/$defs/scalar_metadata"}}
+      }
+    },
+    "ground_truth_refs": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(detection|segmentation|depth)$": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/artifact_reference"}
+        }
+      }
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset_id", "frame_id", "native_id", "image_uri"],
+      "properties": {
+        "dataset_id": {"type": "string", "minLength": 1},
+        "frame_id": {"type": "string", "format": "uuid", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"},
+        "native_id": {"type": "string", "minLength": 1},
+        "image_uri": {"type": "string", "minLength": 1},
+        "scene": {"$ref": "#/$defs/nullable_non_empty_string"},
+        "sample_id": {"$ref": "#/$defs/nullable_non_empty_string"},
+        "timestamp": {"type": ["integer", "null"], "minimum": 0},
+        "camera_channel": {"$ref": "#/$defs/nullable_non_empty_string"},
+        "prev_frame_id": {"$ref": "#/$defs/nullable_non_empty_string"},
+        "next_frame_id": {"$ref": "#/$defs/nullable_non_empty_string"},
+        "task_capabilities": {"type": ["array", "null"], "uniqueItems": true, "items": {"enum": ["detection", "segmentation", "depth"]}},
+        "ground_truth_refs": {"anyOf": [{"$ref": "#/$defs/ground_truth_refs"}, {"type": "null"}]},
+        "metadata": {"type": "object"}
+      }
+    }
+  }
+}

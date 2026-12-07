@@ -1,0 +1,15 @@
+{
+  "schema_version": "2.0.0",
+  "dataset_id": "invalid-dataset",
+  "profile_id": "invalid_profile",
+  "source_type": "folder",
+  "root_uri": "fixtures/invalid",
+  "frames": [
+    {
+      "dataset_id": "invalid-dataset",
+      "frame_id": "invalid-frame-001",
+      "native_id": "invalid-native-001",
+      "metadata": {}
+    }
+  ]
+}

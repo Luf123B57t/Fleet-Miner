@@ -1,0 +1,35 @@
+{
+  "schema_version": "2.0.0",
+  "dataset_id": "bdd100k",
+  "profile_id": "bdd100k",
+  "source_type": "bdd100k",
+  "root_uri": "fixtures/bdd100k",
+  "frames": [
+    {
+      "dataset_id": "bdd100k",
+      "frame_id": "875ddffa-85eb-53d4-8ca1-ceb4ffab2178",
+      "native_id": "bdd100k-image-000001",
+      "image_uri": "images/100k/train/synthetic-000001.jpg",
+      "scene": null,
+      "sample_id": null,
+      "timestamp": null,
+      "camera_channel": "CAM_FRONT",
+      "prev_frame_id": null,
+      "next_frame_id": null,
+      "metadata": {"weather": "clear", "scene": "city street", "timeofday": "daytime"}
+    },
+    {
+      "dataset_id": "bdd100k",
+      "frame_id": "39a3eed6-d564-5ca5-8190-4522694b2a92",
+      "native_id": "bdd100k-image-000002",
+      "image_uri": "images/100k/train/synthetic-000002.jpg",
+      "scene": null,
+      "sample_id": null,
+      "timestamp": null,
+      "camera_channel": "CAM_FRONT",
+      "prev_frame_id": null,
+      "next_frame_id": null,
+      "metadata": {"weather": "overcast", "scene": "highway", "timeofday": "daytime"}
+    }
+  ]
+}

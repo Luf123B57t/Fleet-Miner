@@ -1,0 +1,25 @@
+# nuScenes Mini profile. Local data remains outside Git.
+profile_version: "1.0"
+profile_id: "nuscenes_mini"
+display_name: "nuScenes Mini"
+built_in: true
+developer_mode: false
+source_type: "nuscenes"
+dataset_id: "nuscenes-v1.0-mini"
+root_uri: "${NUSCENES_ROOT}"
+camera_channels:
+  - "CAM_FRONT"
+source_options:
+  version: "v1.0-mini"
+  split: "mini"
+  native_camera_channel: "CAM_FRONT"
+  native_id_source: "sample_data.token"
+  scene_id_source: "scene.token"
+  sample_id_source: "sample.token"
+  timestamp_source: "sample_data.timestamp"
+capabilities:
+  scene_id: true
+  timestamp: true
+  camera_channel: true
+  temporal_links: true
+task_capabilities: null

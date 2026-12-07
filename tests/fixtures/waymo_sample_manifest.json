@@ -1,0 +1,35 @@
+{
+  "schema_version": "2.0.0",
+  "dataset_id": "waymo-open",
+  "profile_id": "waymo_open_front",
+  "source_type": "waymo_open",
+  "root_uri": "fixtures/waymo-open",
+  "frames": [
+    {
+      "dataset_id": "waymo-open",
+      "frame_id": "b0c5e138-4967-5706-b165-cd30044bb8f2",
+      "native_id": "synthetic_scene_001/1000000/FRONT",
+      "image_uri": "images/synthetic_scene_001/1000000_FRONT.jpg",
+      "scene": "synthetic_scene_001",
+      "sample_id": "synthetic_scene_001/1000000",
+      "timestamp": 1000000,
+      "camera_channel": "CAM_FRONT",
+      "prev_frame_id": null,
+      "next_frame_id": "29ef7ad6-6a69-54c4-9373-279974d2512e",
+      "metadata": {"native_camera_name": "FRONT", "context_name": "synthetic_scene_001"}
+    },
+    {
+      "dataset_id": "waymo-open",
+      "frame_id": "29ef7ad6-6a69-54c4-9373-279974d2512e",
+      "native_id": "synthetic_scene_001/1100000/FRONT",
+      "image_uri": "images/synthetic_scene_001/1100000_FRONT.jpg",
+      "scene": "synthetic_scene_001",
+      "sample_id": "synthetic_scene_001/1100000",
+      "timestamp": 1100000,
+      "camera_channel": "CAM_FRONT",
+      "prev_frame_id": "b0c5e138-4967-5706-b165-cd30044bb8f2",
+      "next_frame_id": null,
+      "metadata": {"native_camera_name": "FRONT", "context_name": "synthetic_scene_001"}
+    }
+  ]
+}

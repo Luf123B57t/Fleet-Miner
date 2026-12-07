@@ -1,0 +1,170 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Datasets and generated state (never commit dataset content, even small files)
+data/
+datasets/
+# Dataset profiles are source configuration, not downloaded datasets.
+!/configs/datasets/
+!/configs/datasets/*.yaml
+/dataset/
+/downloads/
+/uploads/
+/exports/
+/models/
+/calibration/
+.runtime/
+artifacts/
+calibration/local/
+calibration/model-risk/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.parquet
+*.arrow
+*.feather
+*.bin
+*.exe
+*.dll
+*.csv
+*.tsv
+*.jsonl
+# Hand-written contract error cases are test definitions, not a dataset.
+!tests/fixtures/ai_output_invalid_cases.jsonl
+# Local analysis outputs; downloaded JSONL datasets are ignored above.
+/candidate_log.json
+/result.json
+/result0.json
+frontend/dist/
+# Keep source and contract tests named data tracked.
+!src/fleet_miner/data/
+!src/fleet_miner/data/**
+# Keep contract tests beneath tests/unit/data tracked.
+!tests/unit/data/
+!tests/unit/data/**
+.cache/fleet_miner/
+*.tfrecord
+*.tfrecord.*
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+
+# Dataset archives and generated release packages
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+
+# Dataset media; only documentation illustrations belong in Git.
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.pcd
+*.las
+*.laz
+!docs/**/*.jpg
+!docs/**/*.jpeg
+!docs/**/*.png
+!docs/**/*.webp
+!docs/**/*.bmp
+!docs/**/*.tif
+!docs/**/*.tiff
+
+# Logs
+logs/
+*.log
+
+# Test coverage
+htmlcov/
+.coverage
+coverage.xml
+.pytest_cache/
+.ruff_cache/
+.cache/
+
+# Docker
+docker-compose.override.yml
+
+# Node (frontend)
+node_modules/
+.next/
+out/
+.nuxt/
+
+# Build
+*.pyc
+*.pyo
+
+# AI logs — tracked structure, ignored content
+.ai-log/*.jsonl
+.ai-log/archive/
+
+
+docs/ui/
+docs/rework_2026
+runtime/
+packaging/bin/
+packaging/obj/
+packaging/Fleet Miner.exe
+python_portable/FleetMiner_Release/
+FleetMiner_Release.zip

@@ -1,0 +1,140 @@
+{
+  "provenance": {
+    "schema_version": "2.0.0",
+    "run_id": "run_test_001",
+    "config_version": "v1.0",
+    "model_name": "YOLO11s",
+    "model_id": "yolo11s",
+    "model_family": "YOLO",
+    "model_version": "11.0",
+    "checkpoint_ref": "file:///models/yolo11s.pt",
+    "config_hash": "model-config-fixture-001",
+    "encoder_name": "CLIP ViT-B/32",
+    "encoder_version": "1.0",
+    "processed_at": "2026-08-06T12:00:00Z"
+  },
+  "frame": {
+    "dataset_id": "dataset_nuscenes_mini",
+    "frame_id": "frame_999",
+    "native_id": "native-frame-999",
+    "sample_id": "sample_999",
+    "image_uri": "s3://bucket/path/to/image.jpg",
+    "scene": "scene_001",
+    "timestamp": 1754472000000000,
+    "camera_channel": "CAM_FRONT",
+    "prev_frame_id": "frame_998",
+    "next_frame_id": "frame_1000",
+    "task_capabilities": ["detection"],
+    "ground_truth_refs": null,
+    "metadata": {},
+    "provenance": {}
+  },
+  "quality": {
+    "status": "PASS",
+    "blur_score": 0.85,
+    "brightness_score": 0.90,
+    "privacy_status": "MASKED",
+    "reasons": []
+  },
+  "perception_output": {
+    "task_type": "detection",
+    "instances": [
+      {
+        "prediction_id": null,
+        "class_id": 0,
+        "class_name": "pothole",
+        "confidence": 0.95,
+        "bbox": [10.0, 20.0, 100.0, 200.0],
+        "bbox_format": "XYXY",
+        "bbox_unit": "pixel",
+        "class_probabilities": null,
+        "metadata": {}
+      }
+    ]
+  },
+  "predictions": [
+      {
+      "prediction_id": null,
+      "class_id": 0,
+      "class_name": "pothole",
+      "confidence": 0.95,
+      "bbox": [
+        10.0,
+        20.0,
+        100.0,
+        200.0
+      ],
+      "bbox_format": "XYXY",
+      "bbox_unit": "pixel",
+      "class_probabilities": null,
+      "metadata": {}
+    }
+  ],
+  "uncertainty_result": {
+    "task_type": "detection",
+    "method": "detection_entropy",
+    "status": "ok",
+    "frame_score_raw": 0.10,
+    "frame_score_normalized": 0.20,
+    "uncertainty_map_ref": null,
+    "instance_scores": [],
+    "components": {"mean_entropy": 0.10},
+    "method_config_version": "v1",
+    "model_id": "yolo11s",
+    "model_version": "11.0",
+    "config_hash": "model-config-fixture-001"
+  },
+  "embedding": {
+    "embedding_uri": "qdrant://fleet_collection/frame_999",
+    "dimension": 512,
+    "dtype": "float32",
+    "normalized": true,
+    "encoder_name": "CLIP ViT-B/32",
+    "encoder_version": "1.0"
+  },
+  "scores": {
+    "uncertainty": {
+      "raw": 0.10,
+      "normalized": 0.20,
+      "method": "entropy"
+    },
+    "novelty": {
+      "raw": 0.50,
+      "normalized": 0.60,
+      "method": "distance"
+    },
+    "rarity": {
+      "raw": 0.30,
+      "normalized": 0.40,
+      "method": "frequency"
+    },
+    "normalization_method": "min-max",
+    "base_priority_score": 0.75
+  },
+  "selection": {
+    "status": "SELECTED",
+    "selected": true,
+    "rank": 1,
+    "final_score": 0.75,
+    "cluster_id": 10,
+    "reason_codes": [
+      "HIGH_UNCERTAINTY"
+    ],
+    "duplicate_status": "UNIQUE",
+    "temporal_status": "VALID",
+    "duplicate_group": null,
+    "representative_frame_id": null,
+    "similarity_value": null,
+    "rejection_reason": null,
+    "conflict_reason": null,
+    "fallback_reason": null
+  },
+  "processing": {
+    "status": "SUCCESS",
+    "error_code": null,
+    "error_message": null,
+    "failed_stage": null,
+    "retryable": false,
+    "retry_count": 0
+  }
+}

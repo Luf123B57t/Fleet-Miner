@@ -1,0 +1,44 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost}
+      DATA_DIR: /runtime/data
+      ARTIFACT_DIR: /runtime/artifacts
+      DATABASE_URL: sqlite:////runtime/db/fleet_miner.db
+      EMBEDDING_CHECKPOINT_REF: ${EMBEDDING_CHECKPOINT_REF:-}
+      EMBEDDING_BATCH_SIZE: ${EMBEDDING_BATCH_SIZE:-32}
+      CALIBRATION_DIR: /runtime/calibration
+      DEVICE: ${DEVICE:-auto}
+      CVAT_URL: ${CVAT_URL:-}
+      CVAT_TOKEN: ${CVAT_TOKEN:-}
+      LABEL_STUDIO_URL: ${LABEL_STUDIO_URL:-}
+      LABEL_STUDIO_TOKEN: ${LABEL_STUDIO_TOKEN:-}
+      LABELING_TIMEOUT_SECONDS: ${LABELING_TIMEOUT_SECONDS:-15}
+      CVAT_VERIFY_TLS: ${CVAT_VERIFY_TLS:-true}
+      LABEL_STUDIO_VERIFY_TLS: ${LABEL_STUDIO_VERIFY_TLS:-true}
+    volumes:
+      - ./runtime/db:/runtime/db
+      - ./runtime/data:/runtime/data:ro
+      - ./runtime/artifacts:/runtime/artifacts
+      - ./runtime/calibration:/runtime/calibration:ro
+      - ./runtime/models:/runtime/models:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

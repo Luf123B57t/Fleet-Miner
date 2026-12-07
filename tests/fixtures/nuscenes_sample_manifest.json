@@ -1,0 +1,35 @@
+{
+  "schema_version": "2.0.0",
+  "dataset_id": "nuscenes-v1.0-mini",
+  "profile_id": "nuscenes_mini",
+  "source_type": "nuscenes",
+  "root_uri": "fixtures/nuscenes-mini",
+  "frames": [
+    {
+      "dataset_id": "nuscenes-v1.0-mini",
+      "frame_id": "2d0f2a4f-bfb7-50eb-a208-7e49818d2746",
+      "native_id": "sample-data-token-001",
+      "image_uri": "samples/CAM_FRONT/synthetic-001.jpg",
+      "scene": "scene-token-001",
+      "sample_id": "sample-token-001",
+      "timestamp": 1532402927612460,
+      "camera_channel": "CAM_FRONT",
+      "prev_frame_id": null,
+      "next_frame_id": "07258d85-3082-59b2-b26b-7d34b0ef75cf",
+      "metadata": {"native_camera_name": "CAM_FRONT"}
+    },
+    {
+      "dataset_id": "nuscenes-v1.0-mini",
+      "frame_id": "07258d85-3082-59b2-b26b-7d34b0ef75cf",
+      "native_id": "sample-data-token-002",
+      "image_uri": "samples/CAM_FRONT/synthetic-002.jpg",
+      "scene": "scene-token-001",
+      "sample_id": "sample-token-002",
+      "timestamp": 1532402928112460,
+      "camera_channel": "CAM_FRONT",
+      "prev_frame_id": "2d0f2a4f-bfb7-50eb-a208-7e49818d2746",
+      "next_frame_id": null,
+      "metadata": {"native_camera_name": "CAM_FRONT"}
+    }
+  ]
+}

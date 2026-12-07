@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Fleet Miner Canonical AI Output v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["provenance", "frame", "perception_output", "processing"],
+  "properties": {
+    "provenance": {"$ref": "#/definitions/provenance"},
+    "frame": {"$ref": "#/definitions/frame"},
+    "quality": {"anyOf": [{"$ref": "#/definitions/quality"}, {"type": "null"}]},
+    "perception_output": {"$ref": "#/definitions/perception_output"},
+    "predictions": {
+      "description": "Deprecated detection-only compatibility projection; perception_output is canonical.",
+      "type": "array", "items": {"$ref": "#/definitions/prediction"}
+    },
+    "uncertainty_result": {"anyOf": [{"$ref": "#/definitions/uncertainty_result"}, {"type": "null"}]},
+    "embedding": {"anyOf": [{"$ref": "#/definitions/embedding"}, {"type": "null"}]},
+    "scores": {"anyOf": [{"$ref": "#/definitions/scores"}, {"type": "null"}]},
+    "selection": {"anyOf": [{"$ref": "#/definitions/selection"}, {"type": "null"}]},
+    "processing": {"$ref": "#/definitions/processing"}
+  },
+  "allOf": [
+    {"if": {"properties": {"perception_output": {"properties": {"task_type": {"const": "detection"}}}}}, "then": {"properties": {"uncertainty_result": {"anyOf": [{"type": "null"}, {"properties": {"task_type": {"const": "detection"}}}]}}}},
+    {"if": {"properties": {"perception_output": {"properties": {"task_type": {"const": "segmentation"}}}}}, "then": {"properties": {"uncertainty_result": {"anyOf": [{"type": "null"}, {"properties": {"task_type": {"const": "segmentation"}}}]}}}},
+    {"if": {"properties": {"perception_output": {"properties": {"task_type": {"const": "depth"}}}}}, "then": {"properties": {"uncertainty_result": {"anyOf": [{"type": "null"}, {"properties": {"task_type": {"const": "depth"}}}]}}}}
+  ],
+  "definitions": {
+    "metadata": {"type": "object", "additionalProperties": {"type": ["string", "number", "integer", "boolean", "null"]}},
+    "artifact_ref": {
+      "type": "object", "additionalProperties": false, "required": ["uri", "artifact_type"],
+      "properties": {
+        "uri": {"type": "string", "minLength": 1}, "artifact_type": {"type": "string", "minLength": 1},
+        "format": {"type": ["string", "null"]}, "shape": {"type": ["array", "null"], "items": {"type": "integer", "minimum": 0}},
+        "dtype": {"type": ["string", "null"]}, "checksum": {"type": ["string", "null"]}, "metadata": {"$ref": "#/definitions/metadata"}
+      }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "run_id", "config_version", "model_name", "model_version", "encoder_name", "encoder_version", "processed_at"],
+      "properties": {
+        "schema_version": {"type": "string", "pattern": "^2\\."}, "run_id": {"type": "string", "minLength": 1}, "config_version": {"type": "string", "minLength": 1},
+        "model_name": {"type": "string", "minLength": 1}, "model_id": {"type": ["string", "null"]}, "model_family": {"type": ["string", "null"]},
+        "model_version": {"type": "string", "minLength": 1}, "checkpoint_ref": {"type": ["string", "null"]}, "config_hash": {"type": ["string", "null"]},
+        "encoder_name": {"type": "string", "minLength": 1}, "encoder_version": {"type": "string", "minLength": 1}, "processed_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "frame": {
+      "type": "object", "additionalProperties": false, "required": ["dataset_id", "frame_id", "native_id", "image_uri"],
+      "properties": {"dataset_id": {"type": "string", "minLength": 1}, "frame_id": {"type": "string", "minLength": 1}, "native_id": {"type": "string", "minLength": 1}, "image_uri": {"type": "string", "minLength": 1}, "scene": {"type": ["string", "null"]}, "timestamp": {"type": ["integer", "null"], "minimum": 0}, "sample_id": {"type": ["string", "null"]}, "camera_channel": {"type": ["string", "null"]}, "prev_frame_id": {"type": ["string", "null"]}, "next_frame_id": {"type": ["string", "null"]}, "task_capabilities": {"type": ["array", "null"], "uniqueItems": true, "items": {"enum": ["detection", "segmentation", "depth"]}}, "ground_truth_refs": {"type": ["object", "null"], "additionalProperties": {"type": "array", "items": {"$ref": "#/definitions/artifact_ref"}}}, "metadata": {"type": "object", "additionalProperties": true}, "provenance": {"type": "object", "additionalProperties": {"type": "string"}}}
+    },
+    "quality": {"type": "object", "additionalProperties": false, "required": ["status", "blur_score", "brightness_score"], "properties": {"status": {"enum": ["PASS", "DROP", "UNKNOWN"]}, "blur_score": {"type": "number", "minimum": 0, "maximum": 1}, "brightness_score": {"type": "number", "minimum": 0, "maximum": 1}, "privacy_status": {"type": ["string", "null"]}, "reasons": {"type": "array", "items": {"type": "string"}}}},
+    "prediction": {"type": "object", "additionalProperties": false, "required": ["class_id", "class_name", "confidence", "bbox", "bbox_format", "bbox_unit"], "properties": {"prediction_id": {"type": ["string", "null"]}, "class_id": {"type": "integer", "minimum": 0}, "class_name": {"type": "string", "minLength": 1}, "confidence": {"type": "number", "minimum": 0, "maximum": 1}, "bbox": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}, "bbox_format": {"const": "XYXY"}, "bbox_unit": {"enum": ["pixel", "normalized"]}, "class_probabilities": {"type": ["object", "null"], "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}}, "metadata": {"$ref": "#/definitions/metadata"}}},
+    "detection_output": {"type": "object", "additionalProperties": false, "required": ["task_type", "instances"], "properties": {"task_type": {"const": "detection"}, "instances": {"type": "array", "items": {"$ref": "#/definitions/prediction"}}}},
+    "segmentation_output": {"type": "object", "additionalProperties": false, "required": ["task_type", "mask_ref", "height", "width"], "properties": {"task_type": {"const": "segmentation"}, "mask_ref": {"$ref": "#/definitions/artifact_ref"}, "logits_ref": {"anyOf": [{"$ref": "#/definitions/artifact_ref"}, {"type": "null"}]}, "probability_map_ref": {"anyOf": [{"$ref": "#/definitions/artifact_ref"}, {"type": "null"}]}, "height": {"type": "integer", "minimum": 1}, "width": {"type": "integer", "minimum": 1}, "regions": {"type": "array", "items": {"$ref": "#/definitions/metadata"}}}, "anyOf": [{"properties": {"logits_ref": {"$ref": "#/definitions/artifact_ref"}}, "required": ["logits_ref"]}, {"properties": {"probability_map_ref": {"$ref": "#/definitions/artifact_ref"}}, "required": ["probability_map_ref"]}]},
+    "depth_output": {"type": "object", "additionalProperties": false, "required": ["task_type", "depth_map_ref", "depth_type"], "properties": {"task_type": {"const": "depth"}, "depth_map_ref": {"$ref": "#/definitions/artifact_ref"}, "depth_type": {"enum": ["relative", "metric"]}, "valid_mask_ref": {"anyOf": [{"$ref": "#/definitions/artifact_ref"}, {"type": "null"}]}, "native_uncertainty_ref": {"anyOf": [{"$ref": "#/definitions/artifact_ref"}, {"type": "null"}]}, "height": {"type": ["integer", "null"], "minimum": 1}, "width": {"type": ["integer", "null"], "minimum": 1}, "metadata": {"$ref": "#/definitions/metadata"}}},
+    "perception_output": {"oneOf": [{"$ref": "#/definitions/detection_output"}, {"$ref": "#/definitions/segmentation_output"}, {"$ref": "#/definitions/depth_output"}]},
+    "uncertainty_result": {"type": "object", "additionalProperties": false, "required": ["task_type", "method", "status", "components"], "properties": {"task_type": {"enum": ["detection", "segmentation", "depth"]}, "method": {"type": "string", "minLength": 1}, "status": {"enum": ["ok", "unsupported", "uncalibrated", "no_prediction", "no_detection", "error"]}, "frame_score_raw": {"type": ["number", "null"]}, "frame_score_normalized": {"type": ["number", "null"], "minimum": 0, "maximum": 1}, "uncertainty_map_ref": {"anyOf": [{"$ref": "#/definitions/artifact_ref"}, {"type": "null"}]}, "instance_scores": {"type": "array", "items": {"$ref": "#/definitions/metadata"}}, "components": {"$ref": "#/definitions/metadata"}, "method_config_version": {"type": ["string", "null"]}, "model_id": {"type": ["string", "null"]}, "model_version": {"type": ["string", "null"]}, "config_hash": {"type": ["string", "null"]}}},
+    "embedding": {"type": "object", "additionalProperties": false, "required": ["embedding_uri", "dimension", "dtype", "normalized", "encoder_name", "encoder_version"], "properties": {"embedding_uri": {"type": "string", "minLength": 1}, "dimension": {"type": "integer", "minimum": 1}, "dtype": {"type": "string", "minLength": 1}, "normalized": {"type": "boolean"}, "encoder_name": {"type": "string", "minLength": 1}, "encoder_version": {"type": "string", "minLength": 1}}},
+    "score_component": {"type": "object", "additionalProperties": false, "required": ["raw", "normalized", "method"], "properties": {"raw": {"type": "number"}, "normalized": {"type": "number", "minimum": 0, "maximum": 1}, "method": {"type": "string", "minLength": 1}}},
+    "scores": {"type": "object", "additionalProperties": false, "required": ["uncertainty", "novelty", "rarity", "normalization_method", "base_priority_score"], "properties": {"uncertainty": {"anyOf": [{"$ref": "#/definitions/score_component"}, {"type": "null"}]}, "novelty": {"anyOf": [{"$ref": "#/definitions/score_component"}, {"type": "null"}]}, "rarity": {"anyOf": [{"$ref": "#/definitions/score_component"}, {"type": "null"}]}, "normalization_method": {"type": "string", "minLength": 1}, "base_priority_score": {"type": "number", "minimum": 0, "maximum": 1}}},
+    "selection": {"type": "object", "additionalProperties": false, "required": ["status", "selected", "reason_codes"], "properties": {"status": {"enum": ["SELECTED", "NOT_SELECTED", "REJECTED"]}, "selected": {"type": "boolean"}, "rank": {"type": ["integer", "null"], "minimum": 1}, "preselection_rank": {"type": ["integer", "null"], "minimum": 1}, "preselection_pool_size": {"type": ["integer", "null"], "minimum": 1}, "final_score": {"type": ["number", "null"], "minimum": 0, "maximum": 1}, "diversity_score": {"type": ["number", "null"], "minimum": 0, "maximum": 1}, "rare_case_score": {"type": ["number", "null"], "minimum": 0, "maximum": 1}, "rare_case_used": {"type": "boolean"}, "selection_route": {"type": ["string", "null"]}, "cluster_id": {"type": ["integer", "null"]}, "reason_codes": {"type": "array", "items": {"enum": ["HIGH_UNCERTAINTY", "HIGH_NOVELTY", "RARE_CLASS", "DIVERSITY_GAIN", "QUALITY_PASS", "TEMPORAL_REPRESENTATIVE"]}}, "duplicate_status": {"type": ["string", "null"]}, "temporal_status": {"type": ["string", "null"]}, "duplicate_group": {"type": ["string", "null"]}, "representative_frame_id": {"type": ["string", "null"]}, "similarity_value": {"type": ["number", "null"], "minimum": 0, "maximum": 1}, "rejection_reason": {"type": ["string", "null"]}, "conflict_reason": {"type": ["string", "null"]}, "fallback_reason": {"type": ["string", "null"]}}, "allOf": [{"if": {"properties": {"selected": {"const": true}}, "required": ["selected"]}, "then": {"properties": {"status": {"const": "SELECTED"}, "reason_codes": {"minItems": 1}}}}, {"if": {"properties": {"selected": {"const": false}}, "required": ["selected"]}, "then": {"properties": {"status": {"not": {"const": "SELECTED"}}}}}]},
+    "processing": {"type": "object", "additionalProperties": false, "required": ["status", "retryable", "retry_count"], "properties": {"status": {"enum": ["SUCCESS", "NO_DETECTION", "QUALITY_REJECTED", "SELECTION_REJECTED", "FAILED"]}, "error_code": {"type": ["string", "null"]}, "error_message": {"type": ["string", "null"]}, "failed_stage": {"type": ["string", "null"]}, "retryable": {"type": "boolean"}, "retry_count": {"type": "integer", "minimum": 0}}}
+  }
+}
